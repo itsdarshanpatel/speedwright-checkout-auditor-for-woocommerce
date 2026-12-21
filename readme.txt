@@ -34,7 +34,7 @@ Built by [Darshan Patel](https://itsdarshanpatel.com), WordPress developer.
 No. Every check only reads information.
 
 = Does it send data anywhere? =
-No scan results leave your site. The security scanner compares core files with checksums fetched from api.wordpress.org; the other plugins only request your own pages from your own server.
+No. The plugin only requests pages of your own site from your own server (a loopback request) to measure them. It does not contact any external service, and scan results are never sent anywhere.
 
 = Who can run it? =
 Administrators (the manage_options capability).
