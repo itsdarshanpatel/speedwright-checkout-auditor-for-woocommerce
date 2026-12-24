@@ -82,7 +82,12 @@ function dpca_run_all() {
 function dpca_score( $sections ) {
 	$earned = 0.0;
 	$total  = 0.0;
-	$count  = array( 'pass' => 0, 'warn' => 0, 'fail' => 0, 'info' => 0 );
+	$count  = array(
+		'pass' => 0,
+		'warn' => 0,
+		'fail' => 0,
+		'info' => 0,
+	);
 	foreach ( $sections as $rows ) {
 		foreach ( $rows as $r ) {
 			++$count[ $r['status'] ];
@@ -98,7 +103,11 @@ function dpca_score( $sections ) {
 		}
 	}
 	$score = $total > 0 ? (int) round( $earned / $total * 100 ) : 0;
-	return array( 'score' => $score, 'count' => $count, 'scored' => $total > 0 );
+	return array(
+		'score'  => $score,
+		'count'  => $count,
+		'scored' => $total > 0,
+	);
 }
 
 /**
@@ -204,7 +213,7 @@ function dpca_assets() {
 		. "var t=w.querySelector('#dpca-onlyp');if(t){t.addEventListener('change',function(){w.classList.toggle('dpca-hide-ok',t.checked);});}"
 		. "var b=w.querySelector('#dpca-copy');if(b){b.addEventListener('click',function(){var a=w.querySelector('#dpca-report');if(!a){return;}a.select();"
 		. "try{if(navigator.clipboard){navigator.clipboard.writeText(a.value);}else{document.execCommand('copy');}b.textContent=b.getAttribute('data-done');}catch(e){}});}"
-		. "});";
+		. '});';
 	wp_add_inline_script( 'speedwright-checkout-auditor-for-woocommerce', $js );
 }
 

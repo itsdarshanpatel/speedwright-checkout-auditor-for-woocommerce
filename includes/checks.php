@@ -74,7 +74,10 @@ function dpca_check_missing() {
 function dpca_check_pages() {
 	$title = __( 'Cart and checkout pages', 'speedwright-checkout-auditor-for-woocommerce' );
 	$out   = array();
-	foreach ( array( 'cart' => __( 'Cart', 'speedwright-checkout-auditor-for-woocommerce' ), 'checkout' => __( 'Checkout', 'speedwright-checkout-auditor-for-woocommerce' ) ) as $key => $label ) {
+	foreach ( array(
+		'cart'     => __( 'Cart', 'speedwright-checkout-auditor-for-woocommerce' ),
+		'checkout' => __( 'Checkout', 'speedwright-checkout-auditor-for-woocommerce' ),
+	) as $key => $label ) {
 		$id   = (int) wc_get_page_id( $key );
 		$post = $id > 0 ? get_post( $id ) : null;
 		if ( ! $post || 'publish' !== $post->post_status ) {
@@ -198,7 +201,10 @@ function dpca_check_guest() {
 function dpca_check_speed() {
 	$title = __( 'Cart and checkout speed', 'speedwright-checkout-auditor-for-woocommerce' );
 	$out   = array();
-	foreach ( array( 'cart' => wc_get_cart_url(), 'checkout' => wc_get_checkout_url() ) as $key => $url ) {
+	foreach ( array(
+		'cart'     => wc_get_cart_url(),
+		'checkout' => wc_get_checkout_url(),
+	) as $key => $url ) {
 		if ( ! $url ) {
 			continue;
 		}
@@ -419,8 +425,8 @@ function dpca_check_failed() {
 	if ( ! function_exists( 'wc_get_orders' ) ) {
 		return dpca_result( 'failed', 'info', $title, __( 'Orders could not be read.', 'speedwright-checkout-auditor-for-woocommerce' ) );
 	}
-	$since = '>' . ( time() - 30 * DAY_IN_SECONDS );
-	$count = static function ( $statuses ) use ( $since ) {
+	$since  = '>' . ( time() - 30 * DAY_IN_SECONDS );
+	$count  = static function ( $statuses ) use ( $since ) {
 		$r = wc_get_orders(
 			array(
 				'limit'        => 1,
@@ -432,9 +438,9 @@ function dpca_check_failed() {
 		);
 		return is_object( $r ) && isset( $r->total ) ? (int) $r->total : 0;
 	};
-	$bad  = $count( array( 'wc-failed', 'wc-cancelled' ) );
-	$good = $count( array( 'wc-processing', 'wc-completed', 'wc-on-hold' ) );
-	$all  = $bad + $good;
+	$bad    = $count( array( 'wc-failed', 'wc-cancelled' ) );
+	$good   = $count( array( 'wc-processing', 'wc-completed', 'wc-on-hold' ) );
+	$all    = $bad + $good;
 	$detail = sprintf(
 		/* translators: 1: failed or cancelled, 2: successful */
 		__( '%1$d failed or cancelled, %2$d successful.', 'speedwright-checkout-auditor-for-woocommerce' ),
@@ -502,9 +508,9 @@ function dpca_check_products() {
 			)
 		)
 	);
-	$p      = (int) $noprice->found_posts;
-	$i      = (int) $noimg->found_posts;
-	$detail = sprintf(
+	$p       = (int) $noprice->found_posts;
+	$i       = (int) $noimg->found_posts;
+	$detail  = sprintf(
 		/* translators: 1: total products, 2: without price, 3: without image */
 		__( '%1$d published products: %2$d without a price, %3$d without an image.', 'speedwright-checkout-auditor-for-woocommerce' ),
 		$total,
